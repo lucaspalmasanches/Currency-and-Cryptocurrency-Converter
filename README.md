@@ -1,18 +1,18 @@
-# Conversor de Moedas e Criptomoedas 💱₿
+# Currency and Cryptocurrency Converter 💱₿
 
-![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
 
-## Sobre o Projeto ✨
+## About the Project ✨
 
-Este projeto, inicialmente desenvolvido a partir de uma aula introdutória de JavaScript do [DevClub](https://www.devclub.com.br/), foi **totalmente aprimorado e expandido** para se tornar uma ferramenta web interativa para **conversão de moedas fiduciárias e a criptomoeda Bitcoin**. Atingindo um novo patamar de qualidade, o conversor agora conta com **total responsividade**, garantindo uma experiência de usuário impecável em qualquer dispositivo (desktop, tablet e mobile), além de diversas **correções de bugs no JavaScript** e otimizações no HTML.
+This project, initially developed from an introductory JavaScript lesson at [DevClub](https://www.devclub.com.br/), has been **significantly expanded and enhanced** to become an **interactive web tool for converting fiat currencies and the Bitcoin cryptocurrency**. My primary goal was to create a robust and functional interface capable of performing accurate conversions between various global currencies and Bitcoin.
 
-Com este projeto, demonstro minhas habilidades na integração de **duas APIs externas distintas** — a **Exchangerate API** para cotações de moedas tradicionais e a **Binance API** para cotações do **Bitcoin** em tempo real. Além disso, o projeto aborda a importância da segurança no gerenciamento da chave da Exchangerate API, utilizando variáveis de ambiente. Este foi um desafio enriquecedor, que me levou a explorar áreas mais avançadas do JavaScript, APIs complexas e a aprimorar minhas capacidades de pesquisa e resolução de problemas, **indo muito além do proposto na aula**.
+With this project, I demonstrate my skills in integrating **two distinct external APIs** — the **Exchangerate API** for traditional currency quotes and the **Binance API** for **Bitcoin** quotes in real-time. Furthermore, the project addresses the importance of security in managing the Exchangerate API key using environment variables. This was an enriching challenge that led me to explore more advanced areas of JavaScript, complex APIs, and to refine my research and problem-solving capabilities, **going far beyond what was initially proposed in the lesson**.
 
 ---
 
-## 💻 Tecnologias Utilizadas
+## 💻 Technologies Used
 
-Aqui estão as tecnologias que utilizei para construir este projeto:
+Here are the technologies I used to build this project:
 
 ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
@@ -26,91 +26,91 @@ Aqui estão as tecnologias que utilizei para construir este projeto:
 
 ---
 
-## ✨ Funcionalidades
+## ✨ Features
 
-*   **Design Totalmente Responsivo:** Layout que se adapta de forma fluida e elegante para visualização em **desktops, tablets e smartphones**, oferecendo uma experiência de usuário consistente e otimizada.
+*   **Fully Responsive Design:** Layout that adapts fluidly and elegantly for viewing on **desktops, tablets, and smartphones**, offering a consistent and optimized user experience.
 
-*   **Conversão de Moedas Fiduciárias:** Realiza conversões entre diversas moedas tradicionais (ex: BRL, USD, EUR) com cotações em tempo real via Exchangerate API.
+*   **Fiat Currency Conversion:** Performs conversions between various traditional currencies (e.g., BRL, USD, EUR) with real-time quotes via Exchangerate API.
 
-*   **Conversão de Bitcoin:** Permite a conversão do Bitcoin e moedas fiduciárias, utilizando cotações em tempo real via Binance API (acessada via link público).
+*   **Bitcoin Conversion:** Allows conversion of Bitcoin to and from fiat currencies, using real-time quotes via Binance API (accessed via a public link).
 
-*   **Integração com Duas APIs Distintas:** Gerencia e consome dados de duas fontes de API diferentes (Exchangerate e Binance).
+*   **Integration with Two Distinct APIs:** Manages and consumes data from two different API sources (Exchangerate and Binance).
 
-*   **Manipulação de DOM Dinâmica:** Atualiza a interface do usuário em tempo real com os resultados das conversões.
+*   **Dynamic DOM Manipulation:** Real-time updating of the user interface with conversion results.
 
-*   **Gerenciamento Seguro da Chave da Exchangerate API:** Implementação segura utilizando variáveis de ambiente.
+*   **Secure Exchangerate API Key Management:** Secure implementation using environment variables.
 
 ---
 
-## 📸 Visualização do Projeto
+## 📸 Project Visualization
 
-Confira o design responsivo do projeto em diferentes dispositivos:
+Check out the responsive design of the project across different devices:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/lucaspalmasanches/Conversor-De-Moedas-E-Criptomoedas/main/assets/ConversorMoedaDesktop.png" alt="Conversor de Moedas e Criptomoedas - Versão Desktop" width="40%">
-  <img src="https://raw.githubusercontent.com/lucaspalmasanches/Conversor-De-Moedas-E-Criptomoedas/main/assets/ConversorMoedaTablet.png" alt="Conversor de Moedas e Criptomoedas - Versão Tablet" width="28%">
-  <img src="https://raw.githubusercontent.com/lucaspalmasanches/Conversor-De-Moedas-E-Criptomoedas/main/assets/ConversorMoedaCelular.png" alt="Conversor de Moedas e Criptomoedas - Versão Mobile" width="18%">
+  <img src="https://raw.githubusercontent.com/lucaspalmasanches/Currency-and-Cryptocurrency-Converter/main/assets/ConversorMoedaDesktop.png" alt="Currency and Cryptocurrency Converter - Desktop Version" width="40%">
+  <img src="https://raw.githubusercontent.com/lucaspalmasanches/Currency-and-Cryptocurrency-Converter/main/assets/ConversorMoedaTablet.png" alt="Currency and Cryptocurrency Converter - Tablet Version" width="28%">
+  <img src="https://raw.githubusercontent.com/lucaspalmasanches/Currency-and-Cryptocurrency-Converter/main/assets/ConversorMoedaCelular.png" alt="Currency and Cryptocurrency Converter - Mobile Version" width="18%">
 </p>
 
 ---
 
-## 🚀 Como Rodar o Projeto (Localmente)
+## 🚀 How to Run the Project (Locally)
 
-Para rodar este projeto em sua máquina local, siga os passos abaixo. Este projeto requer uma chave de API da Exchangerate para funcionar.
+To run this project on your local machine, follow the steps below:
 
-1.  **Clone o repositório:**
+1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/lucaspalmasanches/Conversor-De-Moedas-E-Criptomoedas.git
+    git clone https://github.com/lucaspalmasanches/Currency-and-Cryptocurrency-Converter.git
     ```
 
-2.  **Navegue até o diretório do projeto:**
+2.  **Navigate to the project directory:**
     ```bash
-    cd Conversor-De-Moedas-E-Criptomoedas
+    cd Currency-and-Cryptocurrency-Converter
     ```
 
-3.  **Configurar a Chave de API da Exchangerate (Essencial):**
-    *   **Importante:** A chave de API é uma informação sensível e **não deve ser commitada no Git**. Este repositório já está configurado com um arquivo `.gitignore` para ignorar o arquivo `.env`.
-    *   Para que o projeto funcione localmente, é necessário fornecer sua própria chave de API da Exchangerate (obtida gratuitamente no site deles).
-    *   **Crie um arquivo chamado `.env`** na raiz do projeto (na mesma pasta do `index.html`).
-    *   Dentro do arquivo `.env`, adicione sua chave de API no seguinte formato:
+3.  **Configure the Exchangerate API Key (Essential):**
+    *   **Important:** The API key is sensitive information and **must not be committed to Git**. This repository is already configured with a `.gitignore` file to ignore `.env`.
+    *   For the project to work locally, you need to provide your own Exchangerate API key (obtained for free from their website).
+    *   **Create a file named `.env`** in the root of the project (in the same folder as `index.html`).
+    *   Inside the `.env` file, add your API key in the following format:
         ```
-        EXCHANGERATE_API_KEY="SUA_CHAVE_DE_API_DA_EXCHANGERATE_AQUI"
+        EXCHANGERATE_API_KEY="YOUR_EXCHANGERATE_API_KEY_HERE"
         ```
-        *   **Substitua `"SUA_CHAVE_DE_API_DA_EXCHANGERATE_AQUI"` pela sua chave real.**
-    *   **Observação:** A Binance API é acessada diretamente via um link público e não requer configuração de chave. Este projeto acessa as APIs diretamente do JavaScript no navegador. Para o desenvolvimento local, a chave da Exchangerate API será lida do ambiente de execução. Para um deploy em produção (ex: GitHub Pages), a prática recomendada é usar um backend (servidor) para intermediar as chamadas à **Exchangerate API**, protegendo sua chave de ser exposta no código cliente.
+        *   **Replace `"YOUR_EXCHANGERATE_API_KEY_HERE"` with your actual key.**
+    *   **Note:** The Binance API is accessed directly via a public link and does not require key configuration. This project accesses the APIs directly from JavaScript in the browser. For local development, the Exchangerate API key will be read from the execution environment. For a production deployment (e.g., GitHub Pages), the recommended practice is to use a backend (server) to mediate calls to the **Exchangerate API**, protecting your key from being exposed in client-side code.
 
-4.  **Abra o arquivo `index.html`:**
-    *   Simplesmente abra o arquivo `index.html` em seu navegador web preferido para visualizar e interagir com o conversor.
+4.  **Open the `index.html` file:**
+    *   Simply open the `index.html` file in your preferred web browser to view and interact with the converter.
 
 ---
 
-## 📚 Aprendizados
+## 📚 Learnings
 
-Este projeto foi uma experiência valiosa e desafiadora, consolidando meus conhecimentos em:
+This project was a valuable and challenging experience, consolidating and expanding my knowledge in:
 
-*   **Desenvolvimento Responsivo:** Implementação de um layout que se adapta perfeitamente a diferentes dispositivos (desktop, tablet e mobile), **indo além do escopo inicial da aula**.
+*   **Responsive Development:** Implementation of a layout that perfectly adapts to different devices (desktop, tablet, and mobile), **going far beyond the initial scope of the lesson**.
 
-*   **Depuração e Correção de Bugs:** Habilidade aprimorada na identificação e resolução de problemas no JavaScript, garantindo a robustez da aplicação.
+*   **Debugging and Bug Fixing:** Enhanced ability to identify and resolve issues in JavaScript, ensuring the application's robustness.
 
-*   **Integração de Múltiplas APIs Distintas:** Gerenciamento e consumo de dados de duas fontes de API diferentes (Exchangerate para moedas fiduciárias e Binance para Bitcoin).
+*   **Integration of Multiple Distinct APIs:** Management and consumption of data from two different API sources (Exchangerate for fiat currencies and Binance for Bitcoin).
 
-*   **JavaScript Assíncrono:** Utilização de `fetch` e `async/await` para lidar com requisições de API de forma eficiente e robusta.
+*   **Asynchronous JavaScript:** Use of `fetch` and `async/await` to handle API requests efficiently and robustly.
 
-*   **Manipulação de DOM Avançada:** Criação de interfaces dinâmicas e responsivas que reagem aos dados das APIs e interações do usuário.
+*   **In-depth DOM Manipulation:** Creation of dynamic and responsive interfaces that react to API data and user interactions.
 
-*   **Segurança em Desenvolvimento:** A importância e implementação correta do gerenciamento da chave da Exchangerate API com `.env` e `.gitignore`.
+*   **Security in Development:** The importance and correct implementation of Exchangerate API key management with `.env` and `.gitignore`.
 
-*   **Habilidade de Pesquisa e Resolução de Problemas:** Superar desafios complexos, como a integração de APIs de diferentes domínios e a manipulação de dados do Bitcoin, buscando soluções para funcionalidades avançadas.
+*   **Research and Problem-Solving Skills:** Overcoming complex challenges, such as integrating APIs from different domains and handling Bitcoin data, by seeking solutions for advanced functionalities.
 
-*   **HTML Semântico e Otimização:** Criação de estruturas web claras e estilização adaptável para diferentes dispositivos, incluindo a organização e o título do HTML.
+*   **Semantic HTML and Optimization:** Clear web content structuring and adaptable styling for a functional and aesthetically aligned user interface.
 
-*   **Controle de Versão:** Gerenciamento eficiente de código com Git e GitHub.
+*   **Version Control:** Efficient code management with Git and GitHub.
 
 ---
 
-## Conecte-se Comigo 🤝
+## Let's Connect! 🤝
 
-Estou sempre aberto a novas conexões e oportunidades. Sinta-se à vontade para entrar em contato!
+I'm always open to new connections, opportunities, and challenges. Feel free to reach out!
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/lucas-palma-sanches-082902426)
 [![E-mail](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:lucaspalma331@gmail.com)
