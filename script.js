@@ -1,7 +1,9 @@
+// As duas APIs são públicas e não usam chave, então nada sensível fica no código do navegador.
 const SETTINGS = {
-    EXCHANGE_RATE_API_KEY: "process.env",
-    EXCHANGE_RATE_API_BASE_URL: "https://v6.exchangerate-api.com/v6/",
-    BINANCE_API_BASE_URL: "https://api.binance.com/api/v3/",
+    // Endpoint aberto do ExchangeRate-API: cotações atualizadas uma vez por dia; os termos pedem crédito com link (ver rodapé)
+    EXCHANGE_RATE_API_BASE_URL: "https://open.er-api.com/v6/latest/",
+    // Endpoint da Binance só para dados públicos de mercado
+    BINANCE_API_BASE_URL: "https://data-api.binance.vision/api/v3/",
     COMMON_BASE_CURRENCY: "USD"
 }
 
@@ -39,7 +41,6 @@ async function buscarCotacoesCrypto(symbol = "BTCBRL") {
         const dados = await resposta.json()
         if (dados && dados.price) {
             const price = parseFloat(dados.price)
-            console.log(`Cotação de ${symbol} na Binance:`)
             return price
         } else {
             throw new Error(`Dados de ${symbol} não encontrados na API da Binance`)
@@ -51,7 +52,7 @@ async function buscarCotacoesCrypto(symbol = "BTCBRL") {
 }
 
 async function buscarCotacoesMoeda(moedaBase = SETTINGS.COMMON_BASE_CURRENCY) {
-    const url = `${SETTINGS.EXCHANGE_RATE_API_BASE_URL}${SETTINGS.EXCHANGE_RATE_API_KEY}/latest/${moedaBase}`
+    const url = `${SETTINGS.EXCHANGE_RATE_API_BASE_URL}${moedaBase}`
 
     try {
         const resposta = await fetch(url)
@@ -61,11 +62,11 @@ async function buscarCotacoesMoeda(moedaBase = SETTINGS.COMMON_BASE_CURRENCY) {
 
         const dados = await resposta.json()
 
-        if (dados.result === "error") {
-            throw new Error(`Erro da API para ${moedaBase}: ${dados["error-type"]}`)
+        if (dados.result !== "success") {
+            throw new Error(`Erro da API para ${moedaBase}: ${dados["error-type"] ?? "resposta inválida"}`)
         }
 
-        return dados.conversion_rates
+        return dados.rates
     } catch (erro) {
         console.error("Não foi possível buscar cotações:", erro)
         return null
@@ -76,8 +77,7 @@ function formatCurrency(value, locale, currencyCode) {
     const options = {
         style: "currency",
         currency: currencyCode,
-        minimumFractionalDigits: 2,
-        maximumFractionalDigits: (currencyCode === "BTC" ? 8 : 2)
+        maximumFractionDigits: (currencyCode === "BTC" ? 8 : 2)
     }
 
     let formattedValue = new Intl.NumberFormat(locale, options).format(value)
@@ -183,7 +183,7 @@ async function convertValues() {
 
     if (needsFiatAPI && !currentExchangeRates) {
         console.error("Erro: Não foi possível obter as taxas de moedas fiduciárias.")
-        currencyValueConverted.innerHTML = "Erro: Não foi possível carregar as taxas de moedas fiduciárias. Verifique sua chave API."
+        currencyValueConverted.innerHTML = "Erro: Não foi possível carregar as cotações das moedas. Tente novamente em alguns minutos."
         return
     }
 
