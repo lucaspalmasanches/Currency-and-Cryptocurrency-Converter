@@ -1,116 +1,48 @@
-# Currency and Cryptocurrency Converter 💱₿
+# Currency and Cryptocurrency Converter
 
-![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+**Live demo:** https://lucaspalmasanches.github.io/Currency-and-Cryptocurrency-Converter/
 
-## About the Project ✨
-
-This project, initially developed from an introductory JavaScript lesson at [DevClub](https://www.devclub.com.br/), has been **significantly expanded and enhanced** to become an **interactive web tool for converting fiat currencies and the Bitcoin cryptocurrency**. My primary goal was to create a robust and functional interface capable of performing accurate conversions between various global currencies and Bitcoin.
-
-With this project, I demonstrate my skills in integrating **two distinct external APIs** — the **Exchangerate API** for traditional currency quotes and the **Binance API** for **Bitcoin** quotes in real-time. Furthermore, the project addresses the importance of security in managing the Exchangerate API key using environment variables. This was an enriching challenge that led me to explore more advanced areas of JavaScript, complex APIs, and to refine my research and problem-solving capabilities, **going far beyond what was initially proposed in the lesson**.
-
----
-
-## 💻 Technologies Used
-
-Here are the technologies I used to build this project:
-
-![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
-![Exchangerate API](https://img.shields.io/badge/Exchangerate%20API-4A90E2?style=for-the-badge&logo=appveyor&logoColor=white)
-![Binance API](https://img.shields.io/badge/Binance%20API-FCD535?style=for-the-badge&logo=binance&logoColor=black)
-![REST API](https://img.shields.io/badge/REST%20API-00599C?style=for-the-badge&logo=rest&logoColor=white)
-![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white)
-
----
-
-## ✨ Features
-
-*   **Fully Responsive Design:** Layout that adapts fluidly and elegantly for viewing on **desktops, tablets, and smartphones**, offering a consistent and optimized user experience.
-
-*   **Fiat Currency Conversion:** Performs conversions between various traditional currencies (e.g., BRL, USD, EUR) with real-time quotes via Exchangerate API.
-
-*   **Bitcoin Conversion:** Allows conversion of Bitcoin to and from fiat currencies, using real-time quotes via Binance API (accessed via a public link).
-
-*   **Integration with Two Distinct APIs:** Manages and consumes data from two different API sources (Exchangerate and Binance).
-
-*   **Dynamic DOM Manipulation:** Real-time updating of the user interface with conversion results.
-
-*   **Secure Exchangerate API Key Management:** Secure implementation using environment variables.
-
----
-
-## 📸 Project Visualization
-
-Check out the responsive design of the project across different devices:
+A web converter between fiat currencies (BRL, USD, EUR, GBP and JPY) and Bitcoin, using live data from two public APIs. It started as an introductory JavaScript lesson at [DevClub](https://www.devclub.com.br/), which I extended with Bitcoin support, a second API, input validation and a responsive layout.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/lucaspalmasanches/Currency-and-Cryptocurrency-Converter/main/assets/ConversorMoedaDesktop.png" alt="Currency and Cryptocurrency Converter - Desktop Version" width="40%">
-  <img src="https://raw.githubusercontent.com/lucaspalmasanches/Currency-and-Cryptocurrency-Converter/main/assets/ConversorMoedaTablet.png" alt="Currency and Cryptocurrency Converter - Tablet Version" width="28%">
-  <img src="https://raw.githubusercontent.com/lucaspalmasanches/Currency-and-Cryptocurrency-Converter/main/assets/ConversorMoedaCelular.png" alt="Currency and Cryptocurrency Converter - Mobile Version" width="18%">
+  <img src="assets/ConversorMoedaDesktop.png" alt="Converter on desktop" width="40%">
+  <img src="assets/ConversorMoedaTablet.png" alt="Converter on tablet" width="28%">
+  <img src="assets/ConversorMoedaCelular.png" alt="Converter on mobile" width="18%">
 </p>
 
----
+## How it works
 
-## 🚀 How to Run the Project (Locally)
+| Data | Source | Notes |
+|---|---|---|
+| Fiat exchange rates | [ExchangeRate-API open endpoint](https://www.exchangerate-api.com/docs/free) (`open.er-api.com`) | No API key; rates are updated once a day, so they are fetched once per visit. The terms ask for a credit link, shown in the page footer. |
+| Bitcoin price (BTC/BRL) | [Binance market data endpoint](https://developers.binance.com/docs/binance-spot-api-docs/faqs/market_data_only) (`data-api.binance.vision`) | No API key; public market data only. |
 
-To run this project on your local machine, follow the steps below:
+Every conversion goes through USD: the amount is converted to USD with the fiat rates, then to the target currency. Bitcoin is converted through its BRL price.
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/lucaspalmasanches/Currency-and-Cryptocurrency-Converter.git
-    ```
+### Why there is no API key
 
-2.  **Navigate to the project directory:**
-    ```bash
-    cd Currency-and-Cryptocurrency-Converter
-    ```
+An earlier version used the keyed ExchangeRate-API endpoint and tried to read the key from a `.env` file. That cannot work in a static site: code that runs in the browser has no access to environment variables, and any key shipped to the browser can be read by anyone. Since both APIs offer public endpoints, the converter now uses them, and nothing sensitive lives in the code.
 
-3.  **Configure the Exchangerate API Key (Essential):**
-    *   **Important:** The API key is sensitive information and **must not be committed to Git**. This repository is already configured with a `.gitignore` file to ignore `.env`.
-    *   For the project to work locally, you need to provide your own Exchangerate API key (obtained for free from their website).
-    *   **Create a file named `.env`** in the root of the project (in the same folder as `index.html`).
-    *   Inside the `.env` file, add your API key in the following format:
-        ```
-        EXCHANGERATE_API_KEY="YOUR_EXCHANGERATE_API_KEY_HERE"
-        ```
-        *   **Replace `"YOUR_EXCHANGERATE_API_KEY_HERE"` with your actual key.**
-    *   **Note:** The Binance API is accessed directly via a public link and does not require key configuration. This project accesses the APIs directly from JavaScript in the browser. For local development, the Exchangerate API key will be read from the execution environment. For a production deployment (e.g., GitHub Pages), the recommended practice is to use a backend (server) to mediate calls to the **Exchangerate API**, protecting your key from being exposed in client-side code.
+## Tech
 
-4.  **Open the `index.html` file:**
-    *   Simply open the `index.html` file in your preferred web browser to view and interact with the converter.
+HTML, CSS and JavaScript (no framework): `fetch` with `async/await`, `Intl.NumberFormat` for currency formatting, and DOM manipulation.
 
----
+## Running locally
 
-## 📚 Learnings
+```bash
+git clone https://github.com/lucaspalmasanches/Currency-and-Cryptocurrency-Converter.git
+cd Currency-and-Cryptocurrency-Converter
+```
 
-This project was a valuable and challenging experience, consolidating and expanding my knowledge in:
+Open `index.html` in the browser, or serve the folder with any static server (for example, the Live Server extension in VS Code). No setup or keys are needed.
 
-*   **Responsive Development:** Implementation of a layout that perfectly adapts to different devices (desktop, tablet, and mobile), **going far beyond the initial scope of the lesson**.
+## What I learned
 
-*   **Debugging and Bug Fixing:** Enhanced ability to identify and resolve issues in JavaScript, ensuring the application's robustness.
+- Consuming two different REST APIs and combining their data in a single conversion
+- Asynchronous JavaScript with `fetch`, `async/await` and error handling for failed requests
+- Formatting money for different locales with `Intl.NumberFormat`
+- Why an API key cannot be protected in front-end code, and how to design around it
 
-*   **Integration of Multiple Distinct APIs:** Management and consumption of data from two different API sources (Exchangerate for fiat currencies and Binance for Bitcoin).
+## Credits
 
-*   **Asynchronous JavaScript:** Use of `fetch` and `async/await` to handle API requests efficiently and robustly.
-
-*   **In-depth DOM Manipulation:** Creation of dynamic and responsive interfaces that react to API data and user interactions.
-
-*   **Security in Development:** The importance and correct implementation of Exchangerate API key management with `.env` and `.gitignore`.
-
-*   **Research and Problem-Solving Skills:** Overcoming complex challenges, such as integrating APIs from different domains and handling Bitcoin data, by seeking solutions for advanced functionalities.
-
-*   **Semantic HTML and Optimization:** Clear web content structuring and adaptable styling for a functional and aesthetically aligned user interface.
-
-*   **Version Control:** Efficient code management with Git and GitHub.
-
----
-
-## Let's Connect! 🤝
-
-I'm always open to new connections, opportunities, and challenges. Feel free to reach out!
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/lucas-palma-sanches-dev)
-[![E-mail](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:lucaspalma331@gmail.com)
+Fiat rates: [Rates By Exchange Rate API](https://www.exchangerate-api.com). Bitcoin price: [Binance](https://www.binance.com).
